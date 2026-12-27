@@ -1,0 +1,39 @@
+.sn1-services-stage {
+  perspective: 1400px;
+}
+
+.sn1-stack-panel {
+  position: sticky;
+  top: clamp(4.75rem, 8vh, 6.25rem);
+  transform-origin: 50% 18%;
+  transform:
+    translate3d(0, var(--stack-lift, 0px), var(--stack-depth, 0px))
+    scale(var(--stack-zoom, 1));
+  transition: box-shadow 260ms ease;
+  will-change: transform;
+}
+
+.sn1-glass-tag {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.sn1-3d-frame {
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sn1-stack-panel:hover .sn1-3d-frame {
+  transform: rotateY(-3deg) rotateX(2deg) scale(1.015);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn1-stack-panel,
+  .sn1-3d-frame {
+    position: relative;
+    top: 0;
+    transform: none !important;
+  }
+}
