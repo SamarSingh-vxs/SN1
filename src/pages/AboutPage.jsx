@@ -12,7 +12,7 @@ export default function AboutPage() {
         media={
           <img
             src={heroImg}
-            alt='About Socialnix'
+            alt='About SN1'
             className='w-full h-96 object-cover'
           />
         }>

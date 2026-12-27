@@ -73,7 +73,7 @@ export default function HomePage() {
           mine.&rdquo;
         </blockquote>
         <p className='mt-5 text-xs uppercase tracking-[0.14em] text-stone-600'>
-          — Nishu Lathwal, Founder &amp; CEO
+          — suraj saxena, Founder &amp; CEO
         </p>
       </SplitSection>
 

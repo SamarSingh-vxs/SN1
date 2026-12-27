@@ -32,7 +32,7 @@ export const SERVICES_META = {
     title: "Ready when you are.",
     body: "Start with one sprint or a full 90-day rollout.",
     button: "Work with us",
-    bookingUrl: "https://calendly.com/socialnix/45min",
+    bookingUrl: "https://calendly.com/SN1/45min",
   },
 };
 
