@@ -113,3 +113,20 @@ html {
     padding-bottom: 5.25rem;
   }
 }
+.phones-track {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.phones-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-reveal,
+  .stat-chip {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
