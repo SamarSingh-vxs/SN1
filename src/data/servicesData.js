@@ -1,56 +1,37 @@
 /** @format */
 
-const makeServiceMock = ({
-  tag,
-  title,
-  bgStart,
-  bgEnd,
-  accent,
-  motif = "editorial",
-}) => {
-  const shapes =
-    motif === "grid" ?
-      `<rect x="76" y="130" width="210" height="270" rx="28" fill="${accent}" fill-opacity="0.22"/>
-         <rect x="314" y="180" width="210" height="220" rx="28" fill="#ffffff" fill-opacity="0.16"/>
-         <rect x="76" y="428" width="448" height="190" rx="28" fill="#0f0c0a" fill-opacity="0.22"/>`
-    : motif === "bars" ?
-      `<rect x="90" y="210" width="420" height="46" rx="23" fill="#ffffff" fill-opacity="0.24"/>
-         <rect x="90" y="295" width="320" height="46" rx="23" fill="${accent}" fill-opacity="0.45"/>
-         <rect x="90" y="380" width="375" height="46" rx="23" fill="#ffffff" fill-opacity="0.18"/>
-         <circle cx="445" cy="540" r="95" fill="${accent}" fill-opacity="0.25"/>`
-    : `<circle cx="450" cy="250" r="145" fill="${accent}" fill-opacity="0.26"/>
-         <rect x="92" y="160" width="260" height="360" rx="130" fill="#ffffff" fill-opacity="0.14"/>`;
-
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="780" viewBox="0 0 600 780">
+const makeEditorialMock = ({ index, tag, title, bgA, bgB, accent, stat }) => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="900" viewBox="0 0 720 900">
     <defs>
-      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${bgStart}"/>
-        <stop offset="100%" stop-color="${bgEnd}"/>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${bgA}"/>
+        <stop offset="100%" stop-color="${bgB}"/>
       </linearGradient>
     </defs>
-    <rect width="600" height="780" fill="url(#bg)"/>
-    ${shapes}
-    <rect x="44" y="46" width="512" height="688" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.28"/>
-    <rect x="72" y="608" width="456" height="102" rx="22" fill="#14110f" fill-opacity="0.58"/>
-    <text x="98" y="652" fill="#f7f1e8" font-family="Georgia,serif" font-size="18" letter-spacing="3">${tag.toUpperCase()}</text>
-    <text x="98" y="688" fill="#ffffff" font-family="system-ui,sans-serif" font-size="27" font-weight="700">${title}</text>
+    <rect width="720" height="900" rx="44" fill="url(#g)"/>
+    <circle cx="570" cy="180" r="170" fill="${accent}" fill-opacity="0.22"/>
+    <rect x="64" y="92" width="380" height="470" rx="34" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.32"/>
+    <rect x="250" y="210" width="406" height="430" rx="34" fill="#14110f" fill-opacity="0.36" stroke="${accent}" stroke-opacity="0.45"/>
+    <rect x="96" y="132" width="160" height="36" rx="18" fill="#ffffff" fill-opacity="0.88"/>
+    <text x="122" y="156" fill="#1c1917" font-family="system-ui,sans-serif" font-size="16" font-weight="800">${stat}</text>
+    <rect x="64" y="692" width="592" height="144" rx="28" fill="#120f0d" fill-opacity="0.68" stroke="#ffffff" stroke-opacity="0.2"/>
+    <text x="98" y="744" fill="${accent}" font-family="system-ui,sans-serif" font-size="18" font-weight="700" letter-spacing="3">${index} · ${tag.toUpperCase()}</text>
+    <text x="98" y="798" fill="#ffffff" font-family="Georgia,serif" font-size="40" font-weight="700">${title}</text>
   </svg>`;
-
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 };
 
 export const SERVICES_META = {
-  eyebrow: "SN1 Editorial Suite  •  Curated by Suraj Saxena",
-  heading: "Our Services",
+  eyebrow: "SN1 · Curated by Suraj Saxena",
+  heading: "Services built to compound.",
   subheading:
-    "Pinterest-paced brand systems, tactile 3D storytelling, and conversion-first execution—built to stay effortlessly mutable from one store.",
-  ctaLabel: "WORK WITH US",
+    "Four focused systems—editorial feeds, paid demand, fast web craft, and studio shoots.",
+  ctaLabel: "Book a call",
   ctaHref: "/contact",
   closing: {
-    title: "Grow your Business",
-    body: "Your brand deserves to stand out, and we're here to make it happen. From crafting viral content to building strategies that drive real results, we'll handle it all so you can focus on what you do best.",
-    prompt: "Ready to make an impact?",
-    button: "WORK WITH US",
+    title: "Ready when you are.",
+    body: "Start with one sprint or a full 90-day rollout.",
+    button: "Work with us",
     bookingUrl: "https://calendly.com/socialnix/45min",
   },
 };
@@ -60,138 +41,124 @@ export const SERVICES_LIST = [
     id: "social-media-management",
     index: "01",
     title: "Social Media Management",
-    lead: "We handle everything your brand needs to stand out on social media, from strategy to execution, ensuring your platforms are dynamic, engaging, and always on trend.",
-    outro:
-      "Directed with weekly moodboards and editorial cadence by Suraj Saxena.",
+    summary:
+      "Daily consistency without burnout—calendars, edits, and community handled end to end.",
+    deliverables: [
+      "24–32 posts/mo (Reels + carousels)",
+      "Bi-weekly content calendar",
+      "Audit, highlights & captions",
+      "Monthly ROI report",
+    ],
     palette: {
       panelBg: "#efe6da",
-      cardBg: "#f9f4ed",
+      cardBg: "#fbf7f1",
       ink: "#231c18",
       accent: "#b85d43",
-      pillBg: "rgba(184, 93, 67, 0.14)",
     },
     image: {
-      alt: "Mock phone and editorial print layout for Social Media Management",
-      src: makeServiceMock({
-        tag: "01 • Social Curation",
-        title: "Editorial Feeds",
-        bgStart: "#7c4a3a",
-        bgEnd: "#3c2620",
-        accent: "#f3c6b3",
-        motif: "grid",
+      alt: "Editorial social feed mockup",
+      src: makeEditorialMock({
+        index: "01",
+        tag: "Organic Engine",
+        title: "Feeds That Stick",
+        stat: "3.4x Saves",
+        bgA: "#7c4a3a",
+        bgB: "#33201a",
+        accent: "#f4c7b4",
       }),
     },
-    included: [
-      "Customized strategy tailored to your goals.",
-      "Bi-weekly content calendar for cohesive planning.",
-      "24–32 posts per month (static & video content).",
-      "Professional video and image editing.",
-      "Instagram account audit and story highlight management.",
-      "Authentic captions and hashtag strategies.",
-      "Community management to boost engagement.",
-      "Monthly calls & analytics tracking and reports.",
-      "Content shoot at your place (optional)",
-    ],
   },
   {
     id: "performance-marketing",
     index: "02",
     title: "Performance Marketing",
-    lead: "With strategic ad campaigns and a data-driven approach, we ensure every dollar spent delivers maximum impact and measurable results.",
-    outro: "We don't just run ads — we create campaigns that deliver.",
+    summary:
+      "Creative testing and tight funnel targeting so ad spend turns into pipeline.",
+    deliverables: [
+      "Meta & Google conversion ads",
+      "Hook & creative A/B testing",
+      "Local search capture",
+      "Weekly ROAS tuning",
+    ],
     palette: {
       panelBg: "#dce3db",
-      cardBg: "#f2f6f1",
+      cardBg: "#f4f8f3",
       ink: "#18211b",
       accent: "#3f6251",
-      pillBg: "rgba(63, 98, 81, 0.14)",
     },
     image: {
-      alt: "Mock strategy board and campaign analytics visual",
-      src: makeServiceMock({
-        tag: "02 • Paid Growth",
-        title: "Signal & ROAS",
-        bgStart: "#2f4d3f",
-        bgEnd: "#172620",
-        accent: "#c6dec9",
-        motif: "bars",
+      alt: "Paid acquisition mockup",
+      src: makeEditorialMock({
+        index: "02",
+        tag: "Paid Demand",
+        title: "Signal Over Noise",
+        stat: "2.8x ROAS",
+        bgA: "#2f4d3f",
+        bgB: "#15231d",
+        accent: "#c5e0c9",
       }),
     },
-    included: [
-      "Strategic Meta Ads (Facebook & Instagram) for sales.",
-      "Google Ads to drive conversions and reach new audiences.",
-      "Local traffic campaigns via Google My Business Ads.",
-      "A/B testing to refine ad creatives and audience targeting.",
-      "Comprehensive keyword research and optimization.",
-      "Detailed performance tracking and actionable reporting.",
-      "Continuous campaign optimization for maximum ROI.",
-    ],
   },
   {
     id: "website-designing",
     index: "03",
-    title: "Website designing",
-    lead: "Your website is the foundation of your business's online presence. We design stunning, user-friendly websites that reflect your story, build trust, and leave a lasting impression on your audience.",
-    outro:
-      "Let's create a website that drives results and connects with your audience.",
+    title: "Website Designing",
+    summary:
+      "Responsive storefronts and landing pages built for speed, clarity, and checkout.",
+    deliverables: [
+      "Mobile-first UI & motion",
+      "SEO-ready architecture",
+      "Storefront & lead flows",
+      "Analytics instrumentation",
+    ],
     palette: {
       panelBg: "#e6deeb",
-      cardBg: "#f7f3fa",
+      cardBg: "#f9f6fc",
       ink: "#221929",
       accent: "#6e4b7a",
-      pillBg: "rgba(110, 75, 122, 0.14)",
     },
     image: {
-      alt: "Mock laptop and mobile interface preview for Website designing",
-      src: makeServiceMock({
-        tag: "03 • Interactive Web",
-        title: "Motion & Craft",
-        bgStart: "#4d3557",
-        bgEnd: "#221728",
+      alt: "Responsive web design mockup",
+      src: makeEditorialMock({
+        index: "03",
+        tag: "Web Craft",
+        title: "Built to Convert",
+        stat: "99 Speed",
+        bgA: "#4d3557",
+        bgB: "#1f1424",
         accent: "#e5c8f0",
-        motif: "editorial",
       }),
     },
-    included: [
-      "Fully responsive, mobile-optimized designs.",
-      "SEO-friendly structures to enhance visibility.",
-      "E-commerce functionality for seamless online sales.",
-      "Fast, secure, and user-focused experiences.",
-      "Custom layouts tailored to your unique vision.",
-      "Integrated analytics for tracking performance.",
-    ],
   },
   {
     id: "content-creation",
     index: "04",
     title: "Content Creation",
-    lead: "We bring your vision to life with high-quality content that truly represents your brand.",
-    outro: "Let's create content that captivates and converts.",
+    summary:
+      "Direction, lighting, and short-form edits that make your brand unmistakable.",
+    deliverables: [
+      "On-location & studio shoots",
+      "Hook scripting & shot lists",
+      "Color & sound finishing",
+      "Platform-native cutdowns",
+    ],
     palette: {
       panelBg: "#eadbc8",
-      cardBg: "#fbf5ec",
+      cardBg: "#fcf8f2",
       ink: "#261c14",
       accent: "#9a6332",
-      pillBg: "rgba(154, 99, 50, 0.15)",
     },
     image: {
-      alt: "Mock studio lighting and talent frame for Content Creation",
-      src: makeServiceMock({
-        tag: "04 • Studio Production",
-        title: "Frames That Stick",
-        bgStart: "#6b4423",
-        bgEnd: "#2a1b10",
+      alt: "Studio content production mockup",
+      src: makeEditorialMock({
+        index: "04",
+        tag: "Studio Cuts",
+        title: "Frames With Weight",
+        stat: "14M+ Views",
+        bgA: "#6b4423",
+        bgB: "#26180e",
         accent: "#f5d7b0",
-        motif: "editorial",
       }),
     },
-    included: [
-      "On-site content shoots at your location.",
-      "Professional photography and videography.",
-      "Concept development and creative direction.",
-      "Short-form videos and reels optimized for social platforms.",
-      "Editing and post-production to ensure perfection.",
-      "Custom visuals tailored to your brand's identity.",
-    ],
   },
 ];
